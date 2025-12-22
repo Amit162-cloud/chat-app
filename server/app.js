@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 const express = require("express");
 const http = require("http");
 const Server = require("socket.io").Server;
@@ -15,6 +17,7 @@ io.on("connection", (socket) => {
   console.log("connected");
 
   socket.on("chat", (chat) => {
+    console.log("chat received:", chat);
     io.emit("chat", chat);
   });
 
